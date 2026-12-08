@@ -689,7 +689,7 @@ main{grid-template-columns:248px minmax(0,1fr);height:calc(100dvh - 174px);min-h
 .extra-pin span{background:#4b5d6b}
 </style></head>
 <body><script>var INITIAL_HASH=location.hash.slice(1);</script>
-<header><div><span class="eyebrow">대한민국 부동산 개발 연구소</span><h1>지역 개발 지도</h1><p>서울 25개 구 · 지역 선택 → 사업 위치 → 필요할 때 상세·근거 펼치기 (v10, 2026-12-08)</p></div><a class="back" target="_blank" rel="noopener" href="https://app.notion.com/p/4107ca6d769b81f08384ed201edf9382">Notion 조사 내용 ↗</a></header>
+<header><div><span class="eyebrow">대한민국 부동산 개발 연구소</span><h1>지역 개발 지도</h1><p>서울 25개 구 · 지역 선택 → 사업 위치 → 필요할 때 상세·근거 펼치기 (v10.1, 2026-12-08)</p></div><a class="back" target="_blank" rel="noopener" href="https://app.notion.com/p/4107ca6d769b81f08384ed201edf9382">Notion 조사 내용 ↗</a></header>
 <nav aria-label="지역 탐색"><label class="region-picker" for="regionSelect">현재 지역 <select id="regionSelect" disabled aria-describedby="dataStatus"><option value="gangnam">강남구</option><option value="gangdong">강동구</option><option value="gangbuk">강북구</option><option value="gangseo">강서구</option><option value="gwanak">관악구</option><option value="gwangjin">광진구</option><option value="guro">구로구</option></select></label><div class="legacy-nav" hidden><button id="districtHome">강남구</button><button id="gangdongHome">강동구</button><button id="gangbukHome">강북구</button><button id="gangseoHome">강서구</button><button id="gwanakHome">관악구</button><button id="gwangjinHome">광진구</button><button id="guroHome">구로구</button></div><div id="gangnamShortcuts" class="region-shortcuts"><button data-focus="은마" class="active">은마 · 시작 화면</button><button data-focus="전체">강남 전체</button><button data-focus="압구정">압구정</button><button data-focus="개포주공5">개포</button><button data-focus="상록수">일원</button><button data-focus="구룡">구룡마을</button></div><div id="regionMenu" class="region-shortcuts" hidden></div><button id="listToggle" aria-expanded="true" aria-controls="businessList">사업 목록 접기</button></nav><p id="dataStatus" role="status">사업 자료를 불러오는 중…</p>
 <main><aside id="businessList"><label for="search">사업명으로 찾기</label><input id="search" placeholder="은마, 압구정, 개포…" autocomplete="off"><div id="filters" aria-label="사업 종류 선택"></div><p id="districtHeading" class="muted"></p><p id="count" class="muted"></p><div id="results"></div><details><summary>자료와 지도 읽는 기준</summary><p>일반: 브이월드(VWorld, 국토교통부 공간정보) / 대체: 구 경계 바탕(2013 통계청 자치구 경계, 바깥 지도 그림이 막힌 화면용) / 위성·항공: Esri World Imagery. 촬영일은 미확인이며 지도 조회일·영상 갱신일과 다릅니다. 영상만으로 현재 철거·착공 완료를 판정하지 않습니다.</p><p>서울도시공간포털의 공개 지도 도형을 2026-11-06 조회했습니다. 강남구 코드 11680으로 9개 레이어를 조회했습니다. 강동·강북·강서구 도형은 2026-11-09 추가 조회했습니다. 둔촌주공은 지구단위계획 레이어, 번동469는 변경 반영 미확인 점선으로 구분합니다.</p><p>신통은 지원·기획 제도이므로 재건축 등과 같은 구역에 겹칠 수 있습니다. 도형 수를 실제 사업 수로 합산하지 않습니다.</p><p>개별 고시·변경·해제 및 필지 포함 여부와 도형을 대조하는 작업은 미완료입니다. 지도 자체는 법적 효력이 있는 경계 확인 자료가 아닙니다.</p><a target="_blank" rel="noopener" href="https://urban.seoul.go.kr/view/map/main.html">서울도시공간포털 ↗</a><p>Notion의 단계는 2026-08-10 현황표 기준입니다. 지도 조회일과 인가일은 다릅니다.</p></details></aside>
 <section class="map-wrap"><div id="map" aria-label="지역별 지적도와 사업구역 지도"></div><div class="map-controls"><div class="base-switch" role="group" aria-label="지도 종류"><button data-base="general" class="active" aria-pressed="true">일반지도</button><button data-base="cadastre" aria-pressed="false">지적편집도</button><button data-base="satellite" aria-pressed="false">위성사진</button></div><span id="baseStatus" role="status">일반지도 / 브이월드(VWorld)</span><label><input type="checkbox" id="cad"> 필지선·지번</label><label>구역 채움 <input type="range" id="opacity" min="0" max="45" value="14"></label><span id="cadStatus" role="status">지적도 준비 중</span></div><div class="map-note">구 핀 → 주요 사업 · 구역 클릭 → 개별 사업 기록<br>위성·항공 영상 촬영일 미확인 / 실시간 철거·착공 판단 불가<br>색은 사업 종류입니다. 투자 평가·추진 속도가 아닙니다.</div><div class="detail-dock"><div class="selection-summary"><span id="selectionTitle">사업을 선택하세요</span><small id="selectionMeta">지도에서 구역 또는 목록을 선택하세요</small></div><button id="detailToggle" aria-expanded="false" aria-controls="detail">상세·근거 보기</button></div><div id="detail" hidden><span class="muted">구역을 선택하면 공식 출처와 조사 기록이 열립니다.</span></div></section></main>
@@ -1016,5 +1016,49 @@ const v9RegionFilter=regionFilter;regionFilter=function(type){if(!EXTRA_DISTRICT
 q('#opacity').oninput=()=>{const v=Number(q('#opacity').value)/100;for(const a of [...areas,...gdFeatures,...gbFeatures,...gsFeatures,...gwFeatures,...gjFeatures,...grFeatures])a.polygon?.setStyle({fillOpacity:v});for(const k of EXTRA_KEYS)for(const g of EXTRA_DISTRICTS[k].items)g.polygon?.setStyle({fillOpacity:g.other?Math.min(v,.04):v});};
 document.title='지역 개발 지도 · 서울 25개 구';
 if(EXTRA_DISTRICTS[INITIAL_HASH])regionOverview(INITIAL_HASH);
-</script></body></html>
+</script><style id="mobileTune">
+/* v10.1 phone/tablet tuning */
+.leaflet-touch .leaflet-bar a{width:40px;height:40px;line-height:40px}
+.leaflet-container a.leaflet-popup-close-button{width:36px;height:36px;font:22px/36px Tahoma,Verdana,sans-serif}
+#ctrlToggle{display:none;font-size:13px;padding:7px 10px;white-space:nowrap}
+.map-controls.compact>*:not(.base-switch):not(#ctrlToggle){display:none!important}
+.map-controls.compact{max-height:none;overflow:visible}
+.map-controls{-webkit-overflow-scrolling:touch}
+#results button,#detailToggle,#listToggle,.region-shortcuts button,.base-switch button{min-height:40px;touch-action:manipulation}
+@media(max-width:1100px){#ctrlToggle{display:inline-block}
+ .district-pin{display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+ .district-pin span{pointer-events:auto;padding:5px 9px;font-size:12px;border-radius:14px;white-space:nowrap}
+ .district-pin small,.district-pin br{display:none}
+}
+@media(min-width:801px) and (max-width:1100px){main{grid-template-columns:290px minmax(0,1fr)}aside{padding:12px}#detail{width:340px}nav{gap:8px;padding:8px 14px}.region-shortcuts button{padding:7px 9px}}
+@media(max-width:800px){
+ header{padding:8px 12px;gap:8px;align-items:flex-start}.eyebrow{display:none}h1{font-size:18px;margin:0 0 2px}
+ header>div{min-width:0;flex:1}header p{font-size:11px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .back{font-size:12px;padding:6px 8px;white-space:nowrap;flex-shrink:0}
+ nav{padding:6px 10px;gap:6px}.region-picker select{font-size:15px}
+ .region-shortcuts{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.region-shortcuts::-webkit-scrollbar{display:none}
+ .region-shortcuts button{flex-shrink:0;font-size:13px;padding:6px 10px}
+ #map{height:calc(100dvh - 150px);min-height:420px}
+ .map-controls{right:56px;padding:6px;gap:6px}
+ .map-controls .base-switch button{font-size:12px;padding:6px 8px}
+ .detail-dock{padding:7px 9px;bottom:16px}
+ #detail{bottom:84px;max-height:calc(100% - 150px)}
+ .leaflet-popup-content{margin:12px 16px;max-width:calc(100vw - 80px)}
+}
+</style>
+<script>
+(function(){
+ var c=document.querySelector('.map-controls');if(!c)return;
+ var b=document.createElement('button');b.id='ctrlToggle';b.type='button';b.setAttribute('aria-expanded','false');
+ var bs=c.querySelector('.base-switch');bs?bs.insertAdjacentElement('afterend',b):c.prepend(b);
+ function set(open){c.classList.toggle('compact',!open);b.textContent=open?'설정 접기 ▴':'지도 설정 ▾';b.setAttribute('aria-expanded',open?'true':'false');}
+ b.addEventListener('click',function(){set(c.classList.contains('compact'))});
+ set(window.innerWidth>1100);
+ // phone: after picking a project in the list below the map, bring the map back into view
+ var r=document.getElementById('results');
+ if(r)r.addEventListener('click',function(e){if(window.innerWidth<=800&&e.target.closest('button')){setTimeout(function(){document.querySelector('.map-wrap').scrollIntoView({behavior:'smooth',block:'start'})},80)}});
+ setTimeout(function(){try{map.invalidateSize()}catch(e){}},300);
+})();
+</script>
+</body></html>
 
