@@ -38,3 +38,61 @@ function attach(){
 new MutationObserver(attach).observe(target,{childList:true,subtree:true});
 attach();
 })();
+
+/* Three project status cards. Evidence checked 2026-12-09; presentation updated 2026-12-10. */
+(function(){
+'use strict';
+const records=[
+ {name:'천호우성',sn:'11000UQ120PS202411014169',stage:'관리처분인가 확인 · 후속 변경인가 미확인',step:4,change:'기존 사업시행인가 표시에서 관리처분인가 기록까지 확인했습니다.',gate:'사업시행 변경인가 결과 · 실제 이주·철거 확인',date:'인가 2025-09-11(정보몽땅) / 고시 2025-09-17(후속 고시 인용)',unknown:'변경 공람 이후 인가 결과, 실제 철거·착공, 승인 경계'},
+ {name:'개봉7구역',sn:'11530UQ120PS202609150001',stage:'정비구역 지정 확인 · 조합설립 미확인',step:0,change:'통계 표시를 개별 지정 고시와 결정도로 보강했습니다.',gate:'추진위원회 승인 · 조합설립인가 확인',date:'구역지정 고시 2026-04-09 · 서울시 2026-185',unknown:'추진위·조합설립 후속 처분, 승인 경계'},
+ {name:'여의도 대교',sn:'11560UQ120PS202603100001',stage:'관리처분인가 확인 · 실제 이주 미확인',step:4,change:'기존 관리처분인가일과 원문이 일치합니다. 이주 예정과 실제 이주는 구분합니다.',gate:'이주 개시·완료 → 해체 절차 → 착공신고',date:'인가 2026-05-19 / 고시 2026-05-21 · 영등포구 2026-81',unknown:'실제 이주·철거·착공, 승인 경계'}
+];
+const steps=['구역지정','추진위','조합설립','사업시행','관리처분','이주·철거','착공','준공·이전'];
+const style=document.createElement('style');style.textContent=`
+.current-status-card{padding:14px;border:1px solid #bdd6c7;border-radius:12px;background:#f3f8f5;margin:0 0 14px;color:#203f30}
+.current-status-card .status-eyebrow{font-size:11px;color:#5a7063;margin:0 0 7px}.current-status-card h3{font-size:17px!important;line-height:1.5;margin:0 0 12px}
+.status-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:10px 0}.status-step{padding:7px 2px;text-align:center;background:#e8ece9;border-radius:5px;font-size:11px;color:#626d66}.status-step.current{background:#246748;color:#fff;font-weight:bold}
+.current-status-card dl{display:block!important;font-size:13px!important}.current-status-card dt{font-weight:bold;color:#284d39;margin-top:10px}.current-status-card dd{margin:4px 0 0!important;line-height:1.55}.status-caveat{font-size:11px;color:#66766c;line-height:1.5;margin:8px 0 0}.status-history{margin-top:12px;font-size:13px}.status-history summary{font-weight:bold;cursor:pointer}.current-list-tag{font-size:11px;color:#246748;margin-top:6px}
+`;document.head.append(style);
+const set=(el,text)=>{if(el&&el.textContent!==text)el.textContent=text;};
+function sync(){
+ const results=document.getElementById('results');
+ if(results)for(const b of results.querySelectorAll('button')){
+ const name=b.dataset.fullName||b.title||b.querySelector('.project-name')?.textContent;
+ const r=records.find(x=>x.name===name);if(!r)continue;
+ if(!b.dataset.priorAria)b.dataset.priorAria=b.getAttribute('aria-label')||b.textContent;
+ for(const row of b.querySelectorAll('.project-field')){
+ const label=row.querySelector('.project-field-label')?.textContent;
+ const value=row.querySelector('.project-field-value');
+ if(label==='추진 단계')set(value,r.stage);
+ if(label==='자료 기준일')set(value,'근거 확인 2026-12-09');
+ if(label==='미확인')set(value,r.unknown);
+ }
+ if(!b.querySelector('.current-list-tag')){const p=document.createElement('span');p.className='current-list-tag';p.textContent='現在 확인 결론 · 상세에서 단계·다음 관문 보기'.replace('現在','현재');b.append(p);}
+ const aria=r.name+' · 현재 확인 결론 '+r.stage+' · 근거 확인 2026-12-09 · 미확인 '+r.unknown;if(b.getAttribute('aria-label')!==aria)b.setAttribute('aria-label',aria);
+ }
+ const detail=document.getElementById('detail'),panel=detail?.querySelector('.evidence-summary');if(!panel)return;
+ const a=Array.from(detail.querySelectorAll('a[href*="presentSn="]')).find(a=>a.href.includes('urban.seoul.go.kr'));
+ const sn=a?new URL(a.href).searchParams.get('presentSn'):null,r=records.find(x=>x.sn===sn);if(!r)return;
+ if(!panel.querySelector('.current-status-card')){
+ const card=document.createElement('section');card.className='current-status-card';
+ const eye=document.createElement('p');eye.className='status-eyebrow';eye.textContent='현재 확인 결론 · 근거 확인 2026-12-09';card.append(eye);
+ const h=document.createElement('h3');h.textContent=r.stage;card.append(h);
+ const bar=document.createElement('div');bar.className='status-steps';bar.setAttribute('aria-label','절차 흐름. 확인된 기준 단계 '+steps[r.step]);
+ steps.forEach((label,i)=>{const el=document.createElement('span');el.className='status-step'+(i===r.step?' current':'');el.textContent=(i===r.step?'● ':'')+label;bar.append(el);});card.append(bar);
+ const caveat=document.createElement('p');caveat.className='status-caveat';caveat.textContent='● 확인된 기준 단계 / 회색은 절차 안내이며 완료 여부·진도율을 뜻하지 않습니다. 변경인가 등은 반복될 수 있습니다.';card.append(caveat);
+ const dl=document.createElement('dl');for(const [k,v]of [['핵심 변화',r.change],['다음 관문',r.gate],['근거 날짜',r.date],['미확인',r.unknown]]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;dl.append(dt,dd);}card.append(dl);panel.prepend(card);
+ const old=panel.querySelector('.stage-comparison');if(old){const history=document.createElement('details');history.className='status-history';const sm=document.createElement('summary');sm.textContent='이전 기록과 대조 과정 · 12-09';history.append(sm,old);panel.querySelector('.official-document-audit')?.append(history);}
+ }
+ for(const dt of panel.querySelectorAll(':scope > dl > dt')){
+ if(dt.textContent==='자료 표시 단계'||dt.textContent==='현재 확인 결론'){
+ const dd=dt.nextElementSibling;if(dd&&!dd.dataset.priorValue){dd.dataset.priorValue=dd.textContent;const original=detail.querySelector('.original-evidence');if(original){const p=document.createElement('p');p.textContent='이전 단계 표시(보존): '+dd.textContent;original.append(p);}}
+ set(dt,'현재 확인 결론');set(dd,r.stage);
+ }
+ }
+ set(document.getElementById('selectionMeta'),r.stage+' · 근거 확인 2026-12-09');
+}
+let queued=false;function schedule(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;sync();});}
+for(const id of ['results','detail']){const el=document.getElementById(id);if(el)new MutationObserver(schedule).observe(el,{childList:true,subtree:true});}
+sync();
+})();
