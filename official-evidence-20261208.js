@@ -43,9 +43,9 @@ attach();
 (function(){
 'use strict';
 const records=[
- {name:'천호우성',sn:'11000UQ120PS202411014169',stage:'관리처분인가 확인 · 후속 변경인가 미확인',step:4,change:'기존 사업시행인가 표시에서 관리처분인가 기록까지 확인했습니다.',gate:'사업시행 변경인가 결과 · 실제 이주·철거 확인',date:'인가 2025-09-11(정보몽땅) / 고시 2025-09-17(후속 고시 인용)',unknown:'변경 공람 이후 인가 결과, 실제 철거·착공, 승인 경계'},
+ {name:'천호우성',sn:'11000UQ120PS202411014169',stage:'관리처분인가 확인 · 이주 시작 보도',step:4,change:'기존 사업시행인가 표시에서 관리처분인가 기록까지 확인했습니다.',gate:'변경인가 결과 · 이주 완료·철거 여부 확인',date:'인가 2025-09-11(정보몽땅) / 고시 2025-09-17(후속 고시 인용)',unknown:'변경 공람 이후 인가 결과, 실제 철거·착공, 승인 경계'},
  {name:'개봉7구역',sn:'11530UQ120PS202609150001',stage:'정비구역 지정 확인 · 조합설립 미확인',step:0,change:'통계 표시를 개별 지정 고시와 결정도로 보강했습니다.',gate:'추진위원회 승인 · 조합설립인가 확인',date:'구역지정 고시 2026-04-09 · 서울시 2026-185',unknown:'추진위·조합설립 후속 처분, 승인 경계'},
- {name:'여의도 대교',sn:'11560UQ120PS202603100001',stage:'관리처분인가 확인 · 실제 이주 미확인',step:4,change:'기존 관리처분인가일과 원문이 일치합니다. 이주 예정과 실제 이주는 구분합니다.',gate:'이주 개시·완료 → 해체 절차 → 착공신고',date:'인가 2026-05-19 / 고시 2026-05-21 · 영등포구 2026-81',unknown:'실제 이주·철거·착공, 승인 경계'}
+ {name:'여의도 대교',sn:'11560UQ120PS202603100001',stage:'관리처분인가 확인 · 이주 작업 사진 확인',step:4,change:'기존 관리처분인가일과 원문이 일치합니다. 현장 사진으로 2026-11-02 이주 작업을 확인했습니다. 완료 여부는 별도입니다.',gate:'이주 완료 확인 → 해체 절차 → 착공신고',date:'인가 2026-05-19 / 고시 2026-05-21 · 영등포구 2026-81',unknown:'이주 완료·철거·착공, 승인 경계'}
 ];
 const steps=['구역지정','추진위','조합설립','사업시행','관리처분','이주·철거','착공','준공·이전'];
 const style=document.createElement('style');style.textContent=`
@@ -96,4 +96,17 @@ function sync(){
 let queued=false;function schedule(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;sync();});}
 for(const id of ['results','detail']){const el=document.getElementById(id);if(el)new MutationObserver(schedule).observe(el,{childList:true,subtree:true});}
 sync();
+})();
+
+/* 현장 원문 연결: 촬영 시점과 열람 시점을 분리. 기존 고시·기록은 보존. */
+(()=>{
+'use strict';
+const data={
+'11000UQ120PS202411014169':{kind:'실제 현장 사진 · 촬영일 미표기',capture:'미표기 — 기사 게시일·이주 시작일을 촬영일로 대체하지 않습니다.',published:'르데스크 원문 게시일 미확인 / 보조 보도 2026-03-11',status:'이주: 2026-03-09 시작 보도 확인. 이주 완료·철거·착공: 미확인.',note:'르데스크의 단지 내 이주 안내문 사진과 현장 취재를 연결합니다. 촬영일이 없어 현재 모습으로 단정할 수 없습니다. 하반기 철거·2027년 착공은 당시 계획입니다.',links:[['현장 사진·취재 원문 ↗','https://v.daum.net/v/HvJoYbJ6wP'],['이주 시작 교차 확인 ↗','https://biz.chosun.com/real_estate/real_estate_general/2026/03/11/47O75LPNC5BMPMAGK6BGGAMU7A/']]},
+'11530UQ120PS202609150001':{kind:'공식 현황·계획 자료 · 현장 사진 미확보',capture:'촬영일이 확인되는 실제 현장 사진 미확보',published:'서울시 페이지 수정 2026-10-21 — 사진 촬영일이 아닙니다.',status:'이주·철거·착공: 모두 미확인. 구역 지정은 행정 단계이며 현장 공사 증거가 아닙니다.',note:'서울시의 개봉동 49 일대 자료를 참고 연결합니다. 위치도·계획도·조감도를 실제 현장 사진으로 취급하지 않습니다.',links:[['서울시 현황·계획 자료 ↗','https://news.seoul.go.kr/citybuild/archives/531403']]},
+'11560UQ120PS202603100001':{kind:'실제 현장 사진 · 촬영일 확인',capture:'2026-11-02 오전 — 기사 사진 설명과 게시일로 확인',published:'2026-11-02 16:01 · 아주경제',status:'이주: 2026-11-02 이주 작업 사진 확인. 이주 완료·철거·착공: 미확인.',note:'사진은 당시 이주 작업의 증거입니다. 단지 전체 이주 완료 또는 오늘의 현장을 보여준다는 뜻은 아닙니다.',links:[['촬영일 있는 이주 현장 사진 ↗','https://www.ajunews.com/view/20261102140042417']]}
+};
+const css=document.createElement('style');css.textContent='.field-evidence{margin-top:16px;padding-top:13px;border-top:1px solid #bdd6c7}.field-evidence h4{margin:0 0 8px;font-size:15px}.field-evidence p{font-size:12px;line-height:1.65;margin:7px 0}.field-evidence a{display:block;padding:9px;margin:7px 0;background:white;border:1px solid #c4d5cc;border-radius:7px;color:#185b40;overflow-wrap:anywhere}.field-evidence .field-kind{font-weight:700}.field-evidence details{font-size:12px;line-height:1.6;margin-top:10px}';document.head.append(css);
+function render(){const d=document.getElementById('detail'),card=d?.querySelector('.current-status-card');if(!card||card.querySelector('.field-evidence'))return;const link=Array.from(d.querySelectorAll('a[href*="presentSn="]')).find(a=>a.href.includes('urban.seoul.go.kr'));const r=link&&data[new URL(link.href).searchParams.get('presentSn')];if(!r)return;const box=document.createElement('section');box.className='field-evidence';const add=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;box.append(e);return e;};add('h4','현장 자료 · 확인 2026-12-10');add('p',r.kind,'field-kind');add('p','촬영일: '+r.capture);add('p','게시·수정일: '+r.published);add('p','자료 확인일: 2026-12-10 (현장 방문일 아님)');add('p',r.status);for(const [text,url]of r.links){const a=add('a',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';}add('p',r.note);const detail=add('details',''),summary=document.createElement('summary');summary.textContent='위성사진과 실제 진행 상태의 차이';detail.append(summary);const para=document.createElement('p');para.textContent='위성·항공사진의 촬영일은 지도 제공 화면에서 별도 확인해야 합니다. 이 페이지 열람일은 촬영일이 아닙니다. 건물이 보이거나 비어 보인다는 이유만으로 이주 완료·철거·착공을 판정하지 않습니다. 단계 막대는 행정 근거 기준, 위 현장 상태는 사진·취재 기준입니다.';detail.append(para);card.append(box);}
+let queued=false;const d=document.getElementById('detail');if(d)new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;render();});}).observe(d,{childList:true,subtree:true});render();
 })();
