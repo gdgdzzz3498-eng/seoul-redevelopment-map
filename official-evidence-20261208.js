@@ -52,7 +52,7 @@ const style=document.createElement('style');style.textContent=`
 .current-status-card{padding:14px;border:1px solid #bdd6c7;border-radius:12px;background:#f3f8f5;margin:0 0 14px;color:#203f30}
 .current-status-card .status-eyebrow{font-size:11px;color:#5a7063;margin:0 0 7px}.current-status-card h3{font-size:17px!important;line-height:1.5;margin:0 0 12px}
 .status-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:10px 0}.status-step{padding:7px 2px;text-align:center;background:#e8ece9;border-radius:5px;font-size:11px;color:#626d66}.status-step.current{background:#246748;color:#fff;font-weight:bold}
-.current-status-card dl{display:block!important;font-size:13px!important}.current-status-card dt{font-weight:bold;color:#284d39;margin-top:10px}.current-status-card dd{margin:4px 0 0!important;line-height:1.55}.status-caveat{font-size:11px;color:#66766c;line-height:1.5;margin:8px 0 0}.status-history{margin-top:12px;font-size:13px}.status-history summary{font-weight:bold;cursor:pointer}.current-list-tag{font-size:11px;color:#246748;margin-top:6px}
+.current-status-card dl{display:block!important;font-size:13px!important}.current-status-card dt{font-weight:bold;color:#284d39;margin-top:10px}.current-status-card dd{margin:4px 0 0!important;line-height:1.55}.status-caveat{font-size:11px;color:#66766c;line-height:1.5;margin:8px 0 0}.status-history{margin-top:12px;font-size:13px}.status-history summary{font-weight:bold;cursor:pointer}.current-list-tag{font-size:11px;color:#246748;margin-top:6px}@media(max-width:500px){.status-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.status-step{font-size:11px;white-space:nowrap}.current-status-card{padding:10px}.current-status-card h3{font-size:15px!important}}
 `;document.head.append(style);
 const set=(el,text)=>{if(el&&el.textContent!==text)el.textContent=text;};
 function sync(){
@@ -85,6 +85,7 @@ function sync(){
  const old=panel.querySelector('.stage-comparison');if(old){const history=document.createElement('details');history.className='status-history';const sm=document.createElement('summary');sm.textContent='이전 기록과 대조 과정 · 12-09';history.append(sm,old);panel.querySelector('.official-document-audit')?.append(history);}
  }
  for(const dt of panel.querySelectorAll(':scope > dl > dt')){
+ if(dt.textContent==='자료 기준')set(dt,'이전 자료 기준');
  if(dt.textContent==='자료 표시 단계'||dt.textContent==='현재 확인 결론'){
  const dd=dt.nextElementSibling;if(dd&&!dd.dataset.priorValue){dd.dataset.priorValue=dd.textContent;const original=detail.querySelector('.original-evidence');if(original){const p=document.createElement('p');p.textContent='이전 단계 표시(보존): '+dd.textContent;original.append(p);}}
  set(dt,'현재 확인 결론');set(dd,r.stage);
