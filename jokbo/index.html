@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>재개발·재건축 족보</title>
-<meta name="claude:search" content="서울 재개발·재건축을 처음 공부하는 사람을 위한 한 장짜리 시각 요약집(족보). 10단계 노선도, 재개발과 재건축 비교, 사업 방식, 비례율·분담금 계산기, 핵심 용어와 헷갈리는 쌍, 25개 구 대표 사업 단계판, 숫자 암기와 셀프 테스트를 형광펜과 빨간 펜 필기 노트처럼 담았습니다.">
+<meta name="claude:search" content="서울 재개발·재건축을 처음 공부하는 사람을 위한 한 장짜리 시각 요약집(족보). 10단계 노선도, 재개발과 재건축 비교, 사업 방식, 비례율·분담금 계산기, 핵심 용어와 헷갈리는 쌍, 25개 구 대표 사업 단계판, 숫자 암기와 셀프 테스트를 재개발 전용 관문·용어·빌라 분담금 예시와 도봉2구역 사례도 있습니다. 형광펜과 빨간 펜 필기 노트처럼 담았습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -142,6 +142,20 @@ thead th{border-bottom:2px solid var(--ink);font-size:14px}
 .find input{font:inherit;font-size:16px;padding:9px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);width:min(320px,100%)}
 @media(max-width:700px){.stack thead{display:none}.stack tr{display:block;border-bottom:2px solid var(--ink);padding:8px 0}.stack td{display:block;border:0;padding:3px 0}.stack td:not(:first-child)::before{content:attr(data-l);display:block;font-size:13px;font-weight:700;color:var(--mute)}.find input{width:100%}}
 @media(max-width:700px){.dist{min-width:0}.dist thead{display:none}.dist tr{display:block;border-bottom:2px solid var(--ink);padding:8px 0}.dist td{display:block;border:0;padding:3px 0}.dist td:empty{display:none}.dist td:not(:first-child)::before{content:attr(data-l);display:block;font-size:13px;font-weight:700;color:var(--mute)}.hlab{font-size:11px}}
+/* 재개발 전용 */
+.gate{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:12px;margin-top:16px}
+.gt{border:1.5px solid var(--line);border-left:6px solid var(--z2);border-radius:10px;padding:12px 14px;background:var(--bg)}
+.gt b{font-size:17px}
+.gt .r{font-size:14px;margin-top:6px}
+.gt .c{font-size:13px;color:var(--mute);margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
+.lad{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px}
+.lad li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:10px;align-items:baseline;padding:8px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+.lad .k{font-family:"Black Han Sans",sans-serif;font-size:20px;color:var(--c)}
+.lad small{display:block;color:var(--mute);font-size:13px}
+.ppl{display:grid;gap:12px;margin-top:12px}
+.pp{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;font-size:14px}
+.pp .bb{display:flex;height:26px;border-radius:4px;overflow:hidden;font-weight:700;color:#fff;font-size:13px}
+.pp .bb span{display:flex;align-items:center;padding:0 6px;white-space:nowrap;overflow:hidden}
 /* 숫자·체크 */
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;margin-top:16px}
 .num{border-left:6px solid var(--hl);padding:6px 12px}
@@ -163,7 +177,7 @@ footer a{word-break:keep-all}
 </head>
 <body>
 <nav class="nav" aria-label="목차">
-<a href="#map">10단계 노선도</a><a href="#vs">재개발 vs 재건축</a><a href="#ways">사업 방식</a><a href="#steps">단계별 정리</a><a href="#case">개포5 사례</a><a href="#money">돈 계산</a><a href="#terms">핵심 용어</a><a href="#seoul">25개 구 단계판</a><a href="#memo">암기·체크</a>
+<a href="#map">10단계 노선도</a><a href="#vs">재개발 vs 재건축</a><a href="#redev">재개발 전용</a><a href="#ways">사업 방식</a><a href="#steps">단계별 정리</a><a href="#case">개포5 사례</a><a href="#money">돈 계산</a><a href="#terms">핵심 용어</a><a href="#seoul">25개 구 단계판</a><a href="#memo">암기·체크</a>
 </nav>
 
 <header class="band" id="map">
@@ -173,7 +187,7 @@ footer a{word-break:keep-all}
 <h1>재개발·재건축 족보</h1>
 <p class="lead">구역지정부터 청산까지 <span class="hl">10단계 한 줄</span>만 머리에 넣으면, 뉴스·구 페이지·지도가 전부 이 위 어디쯤인지로 읽힙니다.</p>
 </div>
-<div class="meta"><span class="stamp">시험 범위 전체</span><br>기준일 2026-12-08 · Notion 자료 압축본</div>
+<div class="meta"><span class="stamp">시험 범위 전체</span><br>기준일 2026-12-10 · Notion 자료 압축본</div>
 </div>
 <div class="line" id="line"></div>
 <div class="cert"><span>확실성 낮음 · 무산·해제 가능</span><div></div><span>높음 · 돈 정산만 남음</span></div>
@@ -190,11 +204,44 @@ footer a{word-break:keep-all}
 <div class="k">어떤 곳</div><div class="a">골목이 좁고 기반시설이 부족한 빌라·단독 밀집지</div><div class="b">도로는 갖춰졌지만 낡은 아파트 단지</div>
 <div class="k">누가 조합원</div><div class="a">토지 <b>또는</b> 건물 소유자 (자동 가입)</div><div class="b">건물과 땅을 <b>함께</b> 가진 사람 중 <b>동의한 사람</b></div>
 <div class="k">조합 동의</div><div class="a">토지등소유자 3/4 + 토지면적 1/2<br><small>70%로 낮추는 법안 국회 논의 중 · 시행 미확인</small></div><div class="b">전체 70% + 동별 과반<br><small>2025-05-01 시행</small></div>
-<div class="k">추가 관문</div><div class="a">기반시설 부담, 세입자 대책·영업보상</div><div class="b">재건축진단(옛 안전진단), 재초환</div>
+<div class="k">구역이 되는 요건</div><div class="a">노후 건물 동수 <b>60% 이상</b> + 면적 1만㎡ 이상 + 선택요건 1개<br><small>2024-03-15 조례 개정, 그 전엔 2/3</small></div><div class="b">단지 단위 재건축진단</div>
+<div class="k">추가 관문</div><div class="a">기반시설 부담, 세입자 주거이전비·영업보상, 반대하면 <b>수용</b></div><div class="b">재건축진단(옛 안전진단), 재초환, 반대하면 <b>매도청구</b></div>
 <div class="k">매수 제한<br>(투기과열지구)</div><div class="a"><span class="hl"><b>⑥ 관리처분인가 뒤</b></span> 사면 조합원 지위 X</div><div class="b"><span class="hl"><b>③ 조합설립인가 뒤</b></span> 사면 조합원 지위 X</div>
-<div class="k e">노션 속 예</div><div class="a e">자양4동A·중곡1동A, 천호, 미아, 봉천</div><div class="b e">은마·대치미도·압구정, 광장극동</div>
+<div class="k e">노션 속 예</div><div class="a e">독산2·시흥1(금천), 면목7·중화뉴타운(중랑), 도봉2, 자양4동A</div><div class="b e">은마·대치미도·압구정, 광장극동</div>
 </div>
 <p class="pen">함정: '빌라=재개발, 아파트=재건축'은 대충만 맞다. 방화3·5·6처럼 단독주택 재건축도 있음 → 지정 고시에 적힌 유형이 정답.</p>
+</div>
+</section>
+
+<section class="band" id="redev">
+<div class="wrap">
+<h2>재개발 전용 · 재건축에는 없는 관문</h2>
+<p class="lead"><b>한 줄로:</b> 재개발은 <span class="hl">"구역이 되기까지"와 "사람 정리(세입자·가게·반대하는 사람)"</span>가 어렵고, 재건축은 진단·재초환·매도청구가 어렵습니다.</p>
+<div class="gate" id="gate"></div>
+<p style="font-size:14px;color:var(--mute);margin-top:10px">선택요건 수치(접도율 40% 이하 등)는 2021-05 발표 기준이며 2024 개정 뒤 수치는 조례 원문 대조 전이라 <b style="color:var(--red)">미확인</b>입니다. 무허가건물 기준일도 조례 원문으로 확인 필요.</p>
+
+<div class="grid2" style="margin-top:30px">
+<div>
+<h3>재개발 한 바퀴 · 구역을 바꿔 가며 사다리 오르기</h3>
+<p style="font-size:15px;margin:6px 0 0">한 구역의 날짜가 다 공개된 곳이 드물어서, 단계마다 날짜가 확인된 실제 구역을 골랐습니다(중랑·금천·도봉).</p>
+<ul class="lad" id="lad"></ul>
+</div>
+<div>
+<h3>도봉2구역 · 끝까지 간 재개발 한 곳 (약 21년)</h3>
+<div class="tl" id="tl2"></div>
+<div class="box" style="margin-top:14px">
+<p><b>14년 멈춤 → 다시 움직인 이유:</b> 조합·사업시행인가는 2007년인데 관리처분은 2021년. 2018-01 신탁사(코람코)가 <b>사업대행자</b>로 들어오고, 2019 변경 인가로 199 → 299세대로 늘려 일반분양 재원을 만들었습니다(보도).</p>
+<p class="pen" style="margin-top:8px">사업대행자(시행자는 조합) ≠ 신탁 시행자(독산시흥)</p>
+<p style="font-size:13px;color:var(--mute)">관리처분인가일은 03-11(이투데이)·03-10(민간 집계)로 하루 다름, 고시문 미확인.</p>
+</div>
+<div class="box" style="margin-top:12px;border-left:6px solid var(--z1)">
+<p><b>독산2 · 지정 141일 만에 조합</b><br>추진위 2025-12(동의 66%) → 구역지정 2026-03-12 → 조합 2026-07-31. 같은 날 지정된 독산1은 아직 조합 소식 없음. <span class="hl">지정 순서 ≠ 진행 순서</span>: 추진위를 미리 꾸린 쪽이 빠릅니다.</p>
+</div>
+</div>
+</div>
+
+<h3 style="margin-top:30px">재개발에서 자주 나오는 말 13개</h3>
+<div class="terms" id="rterms"></div>
 </div>
 </section>
 
@@ -270,6 +317,13 @@ footer a{word-break:keep-all}
 <div class="bars" id="bars"></div>
 <p class="pen" style="margin-top:12px">비용↑ → 비례율↓ → 권리가액↓ → 분담금↑</p>
 </div>
+</div>
+<div class="box" style="margin-top:20px">
+<h3>재개발이라면 · 가상 '새봄동' 빌라 한 채</h3>
+<p style="font-size:15px">공식은 같습니다. 다른 점은 <b>감정가가 작고</b>, 비용에 <b>세입자·가게 보상</b>이 들어간다는 것. 비례율 100%로 가정한 가상 숫자입니다(4장 2-1).</p>
+<div class="ppl" id="ppl"></div>
+<p style="font-size:14px;margin-top:10px">땅만 20㎡ 가진 사람은 주택이 없고 땅이 90㎡ 미만이며 권리가액이 가장 작은 새 집 값보다 작으면 <b>분양대상이 아니라 현금청산</b>될 수 있습니다(서울 조례 제36조). 그래서 재개발은 가진 집의 크기·땅 면적과 권리산정기준일이 더 중요합니다.</p>
+<button class="btn" id="vil" type="button">계산기에 민지 씨 빌라 넣어 보기</button>
 </div>
 <div class="grid3" style="margin-top:20px">
 <div class="box"><b>감정가는 시세가 아니다</b><p>사업시행인가 뒤 분양신청 때 통지. 보통 시세보다 낮게 느껴집니다.</p></div>
@@ -428,7 +482,7 @@ const TM=[
 [4,'이전고시·청산','새 등기 넘기고 최종 정산 → 조합 해산','입주해도 정산금 더 낼 수 있음'],
 [4,'토지거래허가구역','살 때 구청 허가 + 2년 실거주','투기과열지구와 별개 규제']];
 $('terms-g').innerHTML=TM.map(t=>`<div class="tm" style="--c:${Z[t[0]]}"><span class="g">${ZN[t[0]]} 구간</span><br><b>${t[1]}</b><div>${t[2]}</div><div class="x">${t[3]}</div></div>`).join('');
-const NEQ=[['가결','고시','효력은 고시부터'],['공람','고시','공람은 예고편, 고시는 본편'],['후보지','지정','후보지는 해제될 수 있음'],['창립총회','조합 인가','총회 연다고 인가된 것 아님'],['시공사','조합','사업 주인은 조합'],['공공지원','공공시행','지원만 vs LH·SH가 직접'],['이주 끝','착공','석면·해체로 1년 넘기도'],['입주권','분양권','조합원 권리 vs 청약 당첨 권리'],['분담금','재초환','재초환은 나라가 걷는 별도 부담금'],['토허구역','투기과열지구','서로 다른 규제, 따로 확인'],['감정가','시세','공식 평가액은 시세와 다름'],['모아타운','한 사업','안의 모아주택이 각자 진행']];
+const NEQ=[['가결','고시','효력은 고시부터'],['공람','고시','공람은 예고편, 고시는 본편'],['후보지','지정','후보지는 해제될 수 있음'],['창립총회','조합 인가','총회 연다고 인가된 것 아님'],['시공사','조합','사업 주인은 조합'],['공공지원','공공시행','지원만 vs LH·SH가 직접'],['이주 끝','착공','석면·해체로 1년 넘기도'],['입주권','분양권','조합원 권리 vs 청약 당첨 권리'],['분담금','재초환','재초환은 나라가 걷는 별도 부담금'],['토허구역','투기과열지구','토허만 12-31 만료 예정, 투기과열지구는 만료일 없음'],['감정가','시세','공식 평가액은 시세와 다름'],['모아타운','한 사업','안의 모아주택이 각자 진행']];
 $('neq').innerHTML=NEQ.map(n=>`<div><b>${n[0]}</b><i>≠</i><b>${n[1]}</b><small>${n[2]}</small></div>`).join('');
 
 // 25개 구
@@ -472,11 +526,34 @@ const rows=GU.map(g=>{const cells=COLS.map((c,i)=>`<td data-l="${c[0]} ${c[1]}">
 const draw=()=>{const q=$('q').value.trim().toLowerCase();const r=rows.filter(x=>!q||x.k.includes(q));$('db').innerHTML=r.length?r.map(x=>x.h).join(''):`<tr><td colspan="9">'${esc(q)}'에 맞는 구·사업이 없습니다.</td></tr>`};
 $('q').addEventListener('input',draw);draw();
 
+// 재개발 전용
+const GATE=[['구역이 되는 요건','동네가 충분히 낡고 길이 좁아야 지정 가능','필수: 노후 동수 60% 이상(2024-03-15 조례 개정) + 1만㎡ 이상. 선택 1개: 노후 연면적 2/3, 접도율 40% 이하, 과소필지 40%, 호수밀도 60세대/ha','단지 단위 재건축진단'],
+['새 집 받을 자격(분양대상)','구역 안에 뭐든 가졌다고 새 집이 나오진 않음','서울 조례 제36조: 주택 소유, 또는 땅 90㎡ 이상, 또는 권리가액이 가장 작은 새 집 값 이상','아파트 1채 = 보통 1입주권'],
+['지분 쪼개기 막기','권리산정기준일 뒤 다세대 전환·필지 분할은 여러 명이어도 1명','조례 제36조②, 도시정비법 제77조','신축 쪼개기 문제 거의 없음'],
+['무허가건물','오래된 무허가 주택도 정관이 정하면 분양대상 가능','조례 제36조①(특정무허가건축물) · 기준일 미확인','해당 없음'],
+['반대하는 사람 정리','분양신청 안 하면 수용(토지보상법 절차로 보상)','도시정비법 제63조','매도청구(제64조): 조합이 시가로 사 감'],
+['세입자·가게 보상','세입자 주거이전비(4개월분), 가게 영업손실보상이 사업비로','토지보상법 시행규칙 제54조 등 준용','원칙적으로 보상 의무 없음'],
+['1+1 분양','큰 집·넓은 땅이면 새 집 2채(1채는 60㎡ 이하)','도시정비법 제76조 · 작은 1채 이전고시 뒤 3년 전매 제한','재건축도 같은 조문'],
+['매수 제한 시점','투기과열지구 조합원 지위 양도가 막히는 때','관리처분인가 뒤(제39조)','조합설립인가 뒤'],
+['재초환','초과이익 부담금','없음','있음']];
+$('gate').innerHTML=GATE.map(g=>`<div class="gt"><b>${g[0]}</b><div>${g[1]}</div><div class="r">${g[2]}</div><div class="c">재건축은? ${g[3]}</div></div>`).join('');
+const LAD=[['0',0,'독산2동 380 (금천)','후보지 2025-04-28 → 신통 가이드라인 2026-06-30 · 확정 ≠ 구역지정'],['①',0,'독산1·2 (금천)','같은 날 지정 고시 2026-03-12 · 2종→3종, 최고 40층'],['②',1,'독산2','추진위 2025-12, 지정보다 먼저'],['③',1,'독산2','조합 2026-07-31 · 시흥1(공공지원)·독산시흥(신탁)·중화5·면목9(LH)는 다른 방식'],['④',2,'면목7 (중랑)','통합심의 조건부 가결 2026-09-03 · 1,515세대'],['⑤',2,'상봉7 (중랑)','2015 최초 인가 → 2026-07-02 변경 인가(511→841세대) · 변경 인가도 확인'],['⑥',2,'상봉9 (중랑)','관리처분 2024 · 재개발 매수 제한 시작'],['⑦⑧',3,'상봉9 · 중화3','착공 2024-12 · 중화3 공매 위기 뒤 공사 시작 2025-12-08'],['⑨',4,'도봉2 · 중화1','도봉2 준공인가 2025-12-31 · 중화1 입주 2025'],['⑩',4,'중화1','조합 보류지 매각 공고 · 입주 뒤에도 정산 남음']];
+$('lad').innerHTML=LAD.map(l=>`<li style="--c:${Z[l[1]]}"><span class="k">${l[0]}</span><span><b>${l[2]}</b><small>${l[3]}</small></span></li>`).join('');
+{const a=2004,b=2027,Q=d=>{const[y,m]=d.split('-').map(Number);return((y+(m-1)/12)-a)/(b-a)*100};
+const T=[['② 추진위→① 지정','2004-12','2007-02',1],['③ 조합·⑤ 사업시행','2007-02','2007-12',2],['약 10년 멈춤','2007-12','2018-01',0],['신탁 사업대행자','2018-01','2019-01',1],['⑤ 변경 199→299','2019-01','2021-03',2],['⑥ 관리처분','2021-03','2022-01',2],['⑦ 이주·철거','2022-01','2023-09',3],['⑧ 착공→⑨ 준공','2023-09','2026-01',3],['입주','2026-02','2026-03',4]];
+let yy='';for(let y=a;y<=b;y+=4)yy+=`<span style="left:${(y-a)/(b-a)*100}%">${String(y).slice(2)}</span>`;
+$('tl2').innerHTML=T.map(t=>`<div class="row"><span>${t[0]}</span><div class="trk"><div class="seg" style="--c:${Z[t[3]]};left:${Q(t[1])}%;width:${Math.max(1,Q(t[2])-Q(t[1]))}%${t[3]===0?';opacity:.4':''}"></div></div></div>`).join('')+`<div class="yr"><span></span><div class="yrs">${yy}</div></div>`;}
+const RT=[['노후도','구역 안 낡은 건물 비율. 재개발 구역의 첫 요건','서울 노후 동수 60% 이상 (2024-03 개정, 전엔 2/3)','새 집이어도 구역 전체가 맞으면 포함될 수 있음'],['접도율·과소필지·호수밀도','4m 이상 길에 닿은 집 비율 / 작은 땅 비율 / 1ha당 집 수','독산2동 380: 고저차 30m, 도로부터 다시 그림','노후도와 함께 "불편한 동네인지" 보는 기준'],['뉴타운(재정비촉진지구)','넓은 지역을 여러 재개발 구역으로 나눠 계획','중화뉴타운: 1 입주, 3 착공, 5 공공, 6 신통','같은 뉴타운도 구역마다 속도 다름'],['공공재개발','LH·SH가 사업시행자','중화5·면목9 (LH)','계획만 돕는 신통과 다름'],['신탁 방식','조합 대신 신탁회사가 시행자','독산시흥 (한국투자부동산신탁)','진행 막대 ③칸 = 시행자 지정'],['분양대상자','새 집 받을 자격이 있는 사람','주택, 또는 땅 90㎡ 이상, 또는 권리가액 ≥ 최소 새 집 값','조합원이어도 현금청산될 수 있음'],['다물권자','구역 안에 집·땅을 여러 개 가진 사람','보통 새 집 1채, 조건 되면 1+1','기준일 뒤 늘린 건 1개로 봄'],['1+1 분양','큰 집·넓은 땅이면 새 집 2채','도시정비법 제76조','작은 1채 60㎡ 이하, 3년 전매 제한'],['무허가건물(특정무허가)','오래전부터 있던 무허가 주택','정관이 정하면 분양대상 가능 (조례 제36조)','모두 인정되진 않음, 기준일 확인'],['수용재결','분양신청 안 한 사람 땅·집을 법 절차로 보상하고 넘겨받음','재개발 현금청산의 마지막 단계','재건축은 매도청구'],['주거이전비','재개발 세입자 이사 보상 (4개월분)','이주 단계 사업비로 지급','재건축 세입자는 원칙적으로 없음'],['영업손실보상','구역 안 가게가 닫거나 옮길 때 보상','면목·사가정역세권 같은 상가 많은 곳 쟁점','상가 소유자와 세입 상인은 다름'],['보류지','분쟁·누락 대비로 남겨 두는 집, 나중에 팔아 정산','중화1 조합 보류지 매각 공고','일반분양과 별도 매각']];
+$('rterms').innerHTML=RT.map(t=>`<div class="tm" style="--c:var(--z2)"><b>${t[0]}</b><div>${t[1]}</div><div style="font-size:14px;color:var(--mute);margin-top:4px">예: ${t[2]}</div><div class="x">${t[3]}</div></div>`).join('');
+const PPL=[['민지 씨 빌라 → 59㎡ (6억)',2,6],['민지 씨 빌라 → 84㎡ (8억)',2,8],['이웃 단독+땅 150㎡ → 84㎡ (8억)',8,8]];
+$('ppl').innerHTML=PPL.map(p=>{const d=p[2]-p[1];return `<div class="pp"><span><b>${p[0]}</b> · 권리가액 ${p[1]}억 → 분담금 <b style="color:${d>0?'var(--red)':'var(--z4)'}">${d}억</b></span><div class="bb"><span style="width:${p[1]/8*100}%;background:var(--z2)">내 몫 ${p[1]}억</span>${d>0?`<span style="width:${d/8*100}%;background:var(--red)">더 낼 돈 ${d}억</span>`:''}</div></div>`}).join('');
+$('vil').addEventListener('click',()=>{$('r').value=15000;$('c').value=5000;$('a').value=10000;$('m').value=2;$('p').value=6;calc();document.getElementById('money').scrollIntoView({behavior:'smooth'})});
+
 // 숫자
-const NUM=[['70%','재건축 조합 동의 (+동별 과반)'],['3/4 + 1/2','재개발 동의 (소유자·토지면적) · 70% 완화는 국회 논의 중'],['③ vs ⑥','투기과열지구 매수 제한: 재건축 조합인가 / 재개발 관리처분인가'],['10년·5년','지위 양도 제한 예외: 10년 보유·5년 거주 1주택자 등'],['2만㎡','가로주택정비 상한(미만)'],['1만㎡·200세대','소규모재건축 상한(미만)'],['10만㎡','모아타운 상한(미만)'],['8,000만원','재초환: 1인당 초과이익 이 금액 넘으면 부과'],['2년','토허구역에서 사면 직접 거주'],['12-31','토허구역·투기과열지구 만료 · 연장 미정']];
+const NUM=[['70%','재건축 조합 동의 (+동별 과반)'],['3/4 + 1/2','재개발 동의 (소유자·토지면적) · 70% 완화는 국회 논의 중'],['③ vs ⑥','투기과열지구 매수 제한: 재건축 조합인가 / 재개발 관리처분인가'],['10년·5년','지위 양도 제한 예외: 10년 보유·5년 거주 1주택자 등'],['2만㎡','가로주택정비 상한(미만)'],['1만㎡·200세대','소규모재건축 상한(미만)'],['10만㎡','모아타운 상한(미만)'],['8,000만원','재초환: 1인당 초과이익 이 금액 넘으면 부과'],['2년','토허구역에서 사면 직접 거주'],['60%','재개발 구역 요건: 노후 건물 동수 (2024-03 조례, 전엔 2/3)'],['90㎡','재개발 분양대상: 주택 없으면 땅 90㎡ 이상 등'],['4개월분','재개발 세입자 주거이전비'],['12-31','토지거래허가구역 만료 예정 · 연장 미정 (투기과열지구는 만료일 없음)']];
 $('nums').innerHTML=NUM.map(n=>`<div class="num"><b>${n[0]}</b><span>${n[1]}</span></div>`).join('');
 
-const QZ=[['2021년에 개포주공5 아파트를 샀다면 조합원이 될 수 있었을까?','조합설립인가(2020-12) 뒤라 투기과열지구에서는 원칙적으로 어렵습니다. 10년 보유·5년 거주 1주택자 등 예외는 있습니다.'],['재개발 빌라를 사업시행인가 단계에서 샀다. 조합원 지위는?','재개발은 관리처분인가 뒤부터 제한이라, 사업시행인가 단계 매수는 원칙적으로 가능합니다. 다만 권리산정기준일·토허구역은 따로 확인.'],['공사비가 오르면 분담금은?','늘어납니다. 비용↑ → 비례율↓ → 권리가액↓ → 분담금↑. 위 계산기에서 "공사비 10% 오르면?"을 눌러 보세요.'],['위원회에서 "수정가결"됐다는 뉴스. 구역이 지정된 건가?','아직입니다. 효력은 고시부터. 중곡1동A도 09-28 수정가결 뒤 따로 고시를 확인해야 했습니다.'],['분담금이 사실상 확정되는 단계는?','⑥ 관리처분계획인가. 그래도 준공 뒤 정산에서 다시 바뀔 수 있습니다.']];
+const QZ=[['2021년에 개포주공5 아파트를 샀다면 조합원이 될 수 있었을까?','조합설립인가(2020-12) 뒤라 투기과열지구에서는 원칙적으로 어렵습니다. 10년 보유·5년 거주 1주택자 등 예외는 있습니다.'],['재개발 빌라를 사업시행인가 단계에서 샀다. 조합원 지위는?','재개발은 관리처분인가 뒤부터 제한이라, 사업시행인가 단계 매수는 원칙적으로 가능합니다. 다만 권리산정기준일·토허구역은 따로 확인.'],['공사비가 오르면 분담금은?','늘어납니다. 비용↑ → 비례율↓ → 권리가액↓ → 분담금↑. 위 계산기에서 "공사비 10% 오르면?"을 눌러 보세요.'],['위원회에서 "수정가결"됐다는 뉴스. 구역이 지정된 건가?','아직입니다. 효력은 고시부터. 중곡1동A도 09-28 수정가결 뒤 따로 고시를 확인해야 했습니다.'],['독산2구역 빌라를 2026-08(조합 단계)에 샀다면 조합원이 될 수 있었을까?','재개발은 관리처분인가 뒤부터 지위 양도가 제한되므로 원칙적으로 가능합니다. 다만 토지거래허가, 권리산정기준일 뒤 지분 쪼개기, 같은 세대의 다른 집은 따로 확인.'],['재개발에서 분양신청을 안 하면? 재건축이라면?','재개발은 수용(토지보상법 절차로 보상), 재건축은 매도청구(조합이 시가로 사 감).'],['분담금이 사실상 확정되는 단계는?','⑥ 관리처분계획인가. 그래도 준공 뒤 정산에서 다시 바뀔 수 있습니다.']];
 $('quiz').innerHTML=QZ.map(q=>`<details class="qz"><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 }
 </script>
