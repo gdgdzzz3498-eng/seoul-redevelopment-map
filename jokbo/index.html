@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>재개발·재건축 족보</title>
-<meta name="claude:search" content="서울 재개발·재건축을 처음 공부하는 사람을 위한 한 장짜리 시각 요약집(족보). 10단계 노선도, 재개발과 재건축 비교, 사업 방식, 비례율·분담금 계산기, 핵심 용어와 헷갈리는 쌍, 25개 구 대표 사업 단계판, 숫자 암기와 셀프 테스트를 재개발 전용 관문·용어·빌라 분담금 예시와 도봉2구역 사례도 있습니다. 형광펜과 빨간 펜 필기 노트처럼 담았습니다.">
+<meta name="claude:search" content="서울 재개발·재건축을 처음 공부하는 사람을 위한 한 장짜리 시각 요약집(족보). 10단계 노선도, 재개발과 재건축 비교, 사업 방식, 비례율·분담금 계산기, 핵심 용어와 헷갈리는 쌍, 25개 구 대표 사업 단계판, 숫자 암기, 정답 수를 세는 10문제 퀴즈를 재개발 전용 관문·용어·빌라 분담금 예시와 도봉2구역 사례도 있습니다. 형광펜과 빨간 펜 필기 노트처럼 담았습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -156,6 +156,24 @@ thead th{border-bottom:2px solid var(--ink);font-size:14px}
 .pp{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;font-size:14px}
 .pp .bb{display:flex;height:26px;border-radius:4px;overflow:hidden;font-weight:700;color:#fff;font-size:13px}
 .pp .bb span{display:flex;align-items:center;padding:0 6px;white-space:nowrap;overflow:hidden}
+/* 퀴즈 */
+.qhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:14px 0;position:sticky;top:62px;z-index:5;background:var(--paper);padding:8px 0}
+@media(max-width:900px){.qhead{top:0}}
+.qscore{font-size:22px}
+.qscore b{font-family:"Black Han Sans",sans-serif;font-size:34px;color:var(--red)}
+.quiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.quiz{grid-template-columns:1fr}}
+.qc{border:1.5px solid var(--line);border-radius:10px;padding:14px;background:var(--bg)}
+.qc.ok{border-color:var(--z4)}.qc.no{border-color:var(--red)}
+.qt{font-weight:700;margin:0 0 10px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px}
+.qt span{font-family:"Black Han Sans",sans-serif;color:var(--blue)}
+.qo{display:grid;gap:6px}
+.qb{font:inherit;font-size:15px;text-align:start;min-height:44px;padding:8px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.qb:hover:not(:disabled),.qb:focus-visible{border-color:var(--ink);background:var(--hl);outline:none}
+.qb:disabled{cursor:default}
+.qb.right{background:color-mix(in srgb,var(--z4) 22%,var(--bg));border-color:var(--z4);font-weight:700}
+.qb.wrong{background:color-mix(in srgb,var(--red) 18%,var(--bg));border-color:var(--red);text-decoration:line-through}
+.qe{font-size:14px;margin:10px 0 0;color:var(--ink)}
 /* 숫자·체크 */
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;margin-top:16px}
 .num{border-left:6px solid var(--hl);padding:6px 12px}
@@ -177,7 +195,7 @@ footer a{word-break:keep-all}
 </head>
 <body>
 <nav class="nav" aria-label="목차">
-<a href="#map">10단계 노선도</a><a href="#vs">재개발 vs 재건축</a><a href="#redev">재개발 전용</a><a href="#ways">사업 방식</a><a href="#steps">단계별 정리</a><a href="#case">개포5 사례</a><a href="#money">돈 계산</a><a href="#terms">핵심 용어</a><a href="#seoul">25개 구 단계판</a><a href="#memo">암기·체크</a>
+<a href="#map">10단계 노선도</a><a href="#vs">재개발 vs 재건축</a><a href="#redev">재개발 전용</a><a href="#ways">사업 방식</a><a href="#steps">단계별 정리</a><a href="#case">개포5 사례</a><a href="#money">돈 계산</a><a href="#terms">핵심 용어</a><a href="#seoul">25개 구 단계판</a><a href="#memo">암기·체크</a><a href="#test">셀프 테스트</a>
 </nav>
 
 <header class="band" id="map">
@@ -386,14 +404,21 @@ footer a{word-break:keep-all}
 <li><time>12월 중</time><span>은마 관리처분 총회 (<b style="color:var(--red)">날짜 미확인</b>) → 비례율·분담금</span></li>
 <li><time>12-31</time><span>토지거래허가구역 만료 · <b style="color:var(--red)">연장 여부 미정</b></span></li>
 </ul>
-<h3 style="margin-top:22px">셀프 테스트</h3>
-<div id="quiz"></div>
 </div>
 </div>
 </div>
 </section>
 
-<footer class="band alt">
+<section class="band alt" id="test">
+<div class="wrap">
+<h2>셀프 테스트 · 10문제</h2>
+<p class="lead">공통·재건축 5문제 + 재개발 5문제. 고르면 바로 정답과 해설이 나옵니다.</p>
+<div class="qhead"><div class="qscore" id="qscore" aria-live="polite"></div><button class="btn" id="qreset" type="button">처음부터 다시</button></div>
+<div class="quiz" id="quiz"></div>
+</div>
+</section>
+
+<footer class="band">
 <div class="wrap">
 <p><b>출처:</b> Notion <a href="https://app.notion.com/p/42f7ca6d769b81cd8583c78076c0073f">기초 공부</a> · <a href="https://app.notion.com/p/42f7ca6d769b81b6a344f23ecf537a0e">용어집</a> · <a href="https://app.notion.com/p/42f7ca6d769b81b198efe66f96aba11e">개포주공5단지 사례</a> · <a href="https://app.notion.com/p/4107ca6d769b815f9d91cae4bfb2fe8e">지역별 개발 지도 허브</a>와 25개 구 페이지, <a href="https://gdgdzzz3498-eng.github.io/seoul-redevelopment-map/">25개 구 지도 v10</a>. 이 요약집은 새 조사 없이 기존 기록을 압축했고, 기록에 '보도'·'미확인'으로 적힌 것은 그대로 미확인으로 표시했습니다. 숫자를 인용하기 전에는 각 Notion 페이지의 원문 링크를 다시 확인하세요.</p>
 <p>법 조문: 도시정비법 제12조(재건축진단)·제35조(조합설립)·제39조(지위 양도)·제77조(권리산정기준일). 투자·법률 자문이 아닌 학습 자료입니다.</p>
@@ -553,8 +578,24 @@ $('vil').addEventListener('click',()=>{$('r').value=15000;$('c').value=5000;$('a
 const NUM=[['70%','재건축 조합 동의 (+동별 과반)'],['3/4 + 1/2','재개발 동의 (소유자·토지면적) · 70% 완화는 국회 논의 중'],['③ vs ⑥','투기과열지구 매수 제한: 재건축 조합인가 / 재개발 관리처분인가'],['10년·5년','지위 양도 제한 예외: 10년 보유·5년 거주 1주택자 등'],['2만㎡','가로주택정비 상한(미만)'],['1만㎡·200세대','소규모재건축 상한(미만)'],['10만㎡','모아타운 상한(미만)'],['8,000만원','재초환: 1인당 초과이익 이 금액 넘으면 부과'],['2년','토허구역에서 사면 직접 거주'],['60%','재개발 구역 요건: 노후 건물 동수 (2024-03 조례, 전엔 2/3)'],['90㎡','재개발 분양대상: 주택 없으면 땅 90㎡ 이상 등'],['4개월분','재개발 세입자 주거이전비'],['12-31','토지거래허가구역 만료 예정 · 연장 미정 (투기과열지구는 만료일 없음)']];
 $('nums').innerHTML=NUM.map(n=>`<div class="num"><b>${n[0]}</b><span>${n[1]}</span></div>`).join('');
 
-const QZ=[['2021년에 개포주공5 아파트를 샀다면 조합원이 될 수 있었을까?','조합설립인가(2020-12) 뒤라 투기과열지구에서는 원칙적으로 어렵습니다. 10년 보유·5년 거주 1주택자 등 예외는 있습니다.'],['재개발 빌라를 사업시행인가 단계에서 샀다. 조합원 지위는?','재개발은 관리처분인가 뒤부터 제한이라, 사업시행인가 단계 매수는 원칙적으로 가능합니다. 다만 권리산정기준일·토허구역은 따로 확인.'],['공사비가 오르면 분담금은?','늘어납니다. 비용↑ → 비례율↓ → 권리가액↓ → 분담금↑. 위 계산기에서 "공사비 10% 오르면?"을 눌러 보세요.'],['위원회에서 "수정가결"됐다는 뉴스. 구역이 지정된 건가?','아직입니다. 효력은 고시부터. 중곡1동A도 09-28 수정가결 뒤 따로 고시를 확인해야 했습니다.'],['독산2구역 빌라를 2026-08(조합 단계)에 샀다면 조합원이 될 수 있었을까?','재개발은 관리처분인가 뒤부터 지위 양도가 제한되므로 원칙적으로 가능합니다. 다만 토지거래허가, 권리산정기준일 뒤 지분 쪼개기, 같은 세대의 다른 집은 따로 확인.'],['재개발에서 분양신청을 안 하면? 재건축이라면?','재개발은 수용(토지보상법 절차로 보상), 재건축은 매도청구(조합이 시가로 사 감).'],['분담금이 사실상 확정되는 단계는?','⑥ 관리처분계획인가. 그래도 준공 뒤 정산에서 다시 바뀔 수 있습니다.']];
-$('quiz').innerHTML=QZ.map(q=>`<details class="qz"><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+const QZ=[
+['재건축 아파트, 투기과열지구에서 이 단계 뒤에 사면 조합원 지위를 원칙적으로 못 받는다.',['④ 심의·시공사','③ 조합설립인가','⑥ 관리처분인가'],1,'재건축은 ③ 조합설립인가 뒤부터. 예: 개포주공5는 2020-12 조합인가라 2021년 매수자는 원칙적으로 어려움(10년 보유·5년 거주 1주택자 등 예외).'],
+['재개발 빌라의 매수 제한은 언제부터?',['③ 조합설립인가','⑤ 사업시행인가','⑥ 관리처분인가'],2,'재개발은 ⑥ 관리처분인가 뒤부터(도시정비법 제39조). 재건축보다 늦습니다.'],
+['독산2구역 빌라를 2026-08(조합 단계)에 샀다면?',['원칙적으로 조합원 될 수 있음','무조건 현금청산','조합원 지위 못 받음'],0,'재개발은 관리처분 전이라 원칙적으로 가능. 다만 토지거래허가, 권리산정기준일 뒤 지분 쪼개기, 같은 세대 다른 집은 따로 확인.'],
+['도시계획위원회 "수정가결" 뉴스. 구역 지정이 끝난 걸까?',['예, 가결이 곧 지정','아직, 효력은 고시부터','공람이 끝나야 가결'],1,'가결 ≠ 고시. 중곡1동A도 09-28 수정가결 뒤 따로 지정 고시를 확인해야 했습니다.'],
+['분담금이 사실상 확정되는 단계는?',['⑤ 사업시행인가','⑥ 관리처분인가','⑨ 준공'],1,'⑥ 관리처분계획인가. 그래도 준공 뒤 정산에서 다시 바뀔 수 있습니다.'],
+['권리가액(새 집 살 때 내 몫)을 구하는 식은?',['내 감정가 × 비례율','시세 × 비례율','조합원분양가 − 감정가'],0,'권리가액 = 감정가 × 비례율 → 분담금 = 조합원분양가 − 권리가액.'],
+['서울에서 재개발 구역이 되려면 노후 건물 동수가 얼마 이상이어야 할까? (필수 요건)',['50%','60%','3분의 2'],1,'60% 이상(2024-03-15 조례 개정). 그 전엔 3분의 2였습니다.'],
+['재개발에서 분양신청을 안 한 사람은 어떻게 정리될까?',['매도청구','수용(토지보상법 절차로 보상)','자동으로 새 집 배정'],1,'재개발은 수용(제63조), 재건축은 매도청구(제64조, 조합이 시가로 사 감).'],
+['재개발 구역에 주택 없이 땅만 가졌다면, 서울 조례상 분양대상이 되려면 보통 땅이 몇 ㎡ 이상?',['60㎡','90㎡','150㎡'],1,'땅 90㎡ 이상(또는 권리가액이 가장 작은 새 집 값 이상). 20㎡만 있으면 현금청산될 수 있습니다(조례 제36조).'],
+['재초환(초과이익 부담금)이 붙는 사업은?',['재건축만','재개발만','둘 다'],0,'재건축만. 1인당 초과이익 8,000만원 넘으면 부과. 재개발엔 없습니다.']];
+const qs=QZ.map(()=>-1);
+const qdraw=()=>{const ok=qs.filter((a,i)=>a===QZ[i][2]).length,done=qs.filter(a=>a>=0).length;
+ $('qscore').innerHTML=`<b>${ok}</b> / 10 맞음 <span style="color:var(--mute);font-size:15px">· ${done}문제 풀었음</span>`+(done===10?`<span class="pen" style="display:block">${ok>=9?'족보 졸업! 이제 구 페이지로':ok>=6?'틀린 문제 해설만 다시 보기':'노선도부터 한 번 더 훑기'}</span>`:'');
+ $('quiz').innerHTML=QZ.map((q,i)=>{const a=qs[i];return `<div class="qc${a<0?'':a===q[2]?' ok':' no'}"><p class="qt"><span>${i+1}</span>${q[0]}</p><div class="qo">${q[1].map((o,j)=>`<button type="button" class="qb${a<0?'':j===q[2]?' right':j===a?' wrong':''}" data-q="${i}" data-o="${j}"${a>=0?' disabled':''}>${o}</button>`).join('')}</div>${a<0?'':`<p class="qe">${a===q[2]?'정답!':'오답.'} ${q[3]}</p>`}</div>`}).join('');};
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('.qb');if(!b||b.disabled)return;qs[+b.dataset.q]=+b.dataset.o;qdraw();});
+$('qreset').addEventListener('click',()=>{qs.fill(-1);qdraw();});
+qdraw();
 }
 </script>
 </body>
